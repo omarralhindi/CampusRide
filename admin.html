@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusRide - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CampusRide</div>
+
+        <div class="nav-links">
+            <a href="admin.html">Admin Dashboard</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="ride-card">
+            <div>
+                <h3>Ahmad Ali</h3>
+                <p>ahmad@ju.edu.jo</p>
+                <p>Status: Active</p>
+            </div>
+
+            <div>
+                <p>Student</p>
+                <button type="button" class="cancel-btn">
+                    Suspend Account
+                </button>
+            </div>
+        </div>
+
+        <div class="ride-card">
+            <div>
+                <h3>Sara Ahmad</h3>
+                <p>sara@ju.edu.jo</p>
+                <p>Status: Active</p>
+            </div>
+
+            <div>
+                <p>Student</p>
+                <button type="button" class="cancel-btn">
+                    Suspend Account
+                </button>
+            </div>
+        </div>
+
+        <h2>Manage Rides</h2>
+
+        <div class="ride-card">
+            <div>
+                <h3>Ride #101</h3>
+                <p>Khalda → University of Jordan</p>
+                <p>Status: Published</p>
+            </div>
+
+            <div>
+                <p>1.50 JOD / seat</p>
+                <button type="button" class="cancel-btn">
+                    Remove Ride
+                </button>
+            </div>
+        </div>
+
+<h2>Manage Reports</h2>
+
+<div class="ride-card">
+    <div>
+        <h3>Report #001 - Ride #101</h3>
+        <p>Reported by: Sara Ahmad</p>
+        <p>Reason: Driver did not show up</p>
+    </div>
+
+    <div>
+        <p id="reportStatus">Status: Pending</p>
+        <button type="button" id="reviewBtn">
+            Mark as Reviewed
+        </button>
+    </div>
+</div>
+
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

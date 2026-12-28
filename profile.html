@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusRide - Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CampusRide</div>
+
+        <div class="nav-links">
+            <a href="search-rides.html">Search Rides</a>
+            <a href="create-ride.html">Create Ride</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="my-rides.html">My Rides</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <h1>My Profile</h1>
+
+        <form class="details-form" id="profileForm">
+
+            <div class="form-fields">
+
+                <div>
+                    <label>Full Name</label>
+                    <input type="text" id="fullName"
+                    value="Test Student" required>
+                </div>
+
+                <div>
+                    <label>University Email</label>
+                    <input type="email" id="email"
+                    value="student@ju.edu.jo" readonly>
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone"
+                    placeholder="07XXXXXXXX">
+                </div>
+
+                <div>
+                    <label>Student ID</label>
+                    <input type="text" id="studentId"
+                    placeholder="0000000">
+                </div>
+
+                <div>
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword"
+                    placeholder="Enter password">
+                </div>
+
+                <div>
+                    <label>New Password</label>
+                    <input type="password" id="newPassword"
+                    placeholder="Enter new password">
+                </div>
+
+            </div>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
