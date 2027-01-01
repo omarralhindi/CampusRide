@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -24,52 +23,17 @@
 
         <h1>My Rides</h1>
 
-        <div class="ride-card">
-            <div>
-                <h3>Ride #101</h3>
-                <p>Khalda → University of Jordan</p>
-                <p>8:00 AM - 3 Available Seats</p>
-            </div>
-
-            <div>
-                <p>1.50 JOD / seat</p>
-                <button type="button">Manage Ride</button>
-            </div>
-        </div>
-
-        <div class="ride-card">
-            <div>
-                <h3>Ride #102</h3>
-                <p>University of Jordan → Sweileh</p>
-                <p>2:00 PM - 2 Available Seats</p>
-            </div>
-
-            <div>
-                <p>1.00 JOD / seat</p>
-                <button type="button">Manage Ride</button>
-            </div>
-        </div>
+        <div id="myRidesContainer"></div>
 
         <h2>Booking Requests</h2>
 
-        <div class="ride-card">
-            <div>
-                <h3>Sara Ahmad</h3>
-                <p>Ride #101</p>
-                <p id="requestStatus">Status: Pending</p>
-            </div>
-
-            <div class="request-buttons">
-                <button type="button" id="acceptBtn">Accept</button>
-                <button type="button" id="rejectBtn"
-                class="cancel-btn">Reject</button>
-            </div>
-        </div>
+        <div id="bookingRequests"></div>
 
     </main>
 
     <script src="data.js"></script>
     <script src="script.js"></script>
+    <script src="rides.js"></script>
 
 </body>
 </html>

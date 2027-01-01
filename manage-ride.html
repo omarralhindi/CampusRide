@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CampusRide - Manage Ride</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CampusRide</div>
+
+        <div class="nav-links">
+            <a href="search-rides.html">Search Rides</a>
+            <a href="create-ride.html">Create Ride</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="my-rides.html">My Rides</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <h1>Manage Ride</h1>
+
+        <form class="details-form" id="manageRideForm">
+
+            <div class="form-fields">
+
+                <div>
+                    <label>Pickup Location</label>
+                    <input type="text" id="pickup" required>
+                </div>
+
+                <div>
+                    <label>Destination</label>
+                    <input type="text" id="destination" required>
+                </div>
+
+                <div>
+                    <label>Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div>
+                    <label>Departure Time</label>
+                    <input type="time" id="time" required>
+                </div>
+
+                <div>
+                    <label>Total Seats</label>
+                    <input type="number" id="seats" min="1" required>
+                </div>
+
+                <div>
+                    <label>Cost per Seat (JOD)</label>
+                    <input type="number" id="cost" min="0" step="0.01" required>
+                </div>
+
+            </div>
+
+            <button type="submit" id="updateRideBtn">Update Ride</button>
+
+            <button type="button" id="cancelRideBtn" class="cancel-btn">
+                Cancel Ride
+            </button>
+
+            <button type="button" id="completeRideBtn">
+                Complete Ride
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="rides.js"></script>
+
+</body>
+</html>
