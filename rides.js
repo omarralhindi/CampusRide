@@ -1,7 +1,6 @@
+
 document.addEventListener("DOMContentLoaded", function () {
-
     const currentUserId = sessionStorage.getItem("campusride_userId");
-
     const users = CampusRideData.read("users");
     const currentUser = users.find(user => user.id === currentUserId);
 
@@ -15,22 +14,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const createRideForm = document.getElementById("createRideForm");
 
     if (vehicleSelect && createRideForm) {
-
         const vehicles = CampusRideData.read("vehicles");
-
         const myVehicles = vehicles.filter(vehicle =>
             vehicle.driverId === currentUserId
         );
 
         myVehicles.forEach(vehicle => {
             const option = document.createElement("option");
-
             option.value = vehicle.id;
             option.textContent =
                 vehicle.description + " - " +
                 vehicle.plateInfo + " (" +
                 vehicle.capacity + " seats)";
-
             vehicleSelect.appendChild(option);
         });
 
@@ -39,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         createRideForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
 
             const pickup = document.getElementById("pickup").value.trim();
@@ -47,7 +41,6 @@ document.addEventListener("DOMContentLoaded", function () {
             const date = document.getElementById("date").value;
             const time = document.getElementById("time").value;
             const vehicleId = vehicleSelect.value;
-
             const seats = Number(document.getElementById("seats").value);
             const cost = Number(document.getElementById("cost").value);
 
@@ -77,8 +70,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const departureDateTime = new Date(date + "T" + time);
 
-            if (isNaN(departureDateTime.getTime()) ||
-                departureDateTime <= new Date()) {
+            if (
+                isNaN(departureDateTime.getTime()) ||
+                departureDateTime <= new Date()
+            ) {
                 alert("Please choose a future date and time.");
                 return;
             }
@@ -117,7 +112,6 @@ document.addEventListener("DOMContentLoaded", function () {
             CampusRideData.save("rides", rides);
 
             alert("Your ride has been published successfully!");
-
             createRideForm.reset();
         });
     }
@@ -127,7 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!ridesContainer) return;
 
     const rides = CampusRideData.read("rides");
-
     const myRides = rides.filter(ride =>
         ride.driverId === currentUserId
     );
@@ -138,7 +131,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     myRides.forEach(ride => {
-
         const card = document.createElement("div");
         card.className = "ride-card";
 
@@ -177,14 +169,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         actions.append(price, manageButton);
         card.append(details, actions);
-
         ridesContainer.appendChild(card);
     });
-
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-
     const manageRideForm = document.getElementById("manageRideForm");
 
     if (!manageRideForm) return;
@@ -250,7 +239,6 @@ document.addEventListener("DOMContentLoaded", function () {
     updateButtons();
 
     manageRideForm.addEventListener("submit", function (event) {
-
         event.preventDefault();
 
         if (ride.status !== "Open" || departurePassed()) {
@@ -280,7 +268,12 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        if (new Date(newDate + "T" + newTime) <= new Date()) {
+        const newDepartureDateTime = new Date(newDate + "T" + newTime);
+
+        if (
+            isNaN(newDepartureDateTime.getTime()) ||
+            newDepartureDateTime <= new Date()
+        ) {
             alert("Please choose a future date and time.");
             return;
         }
@@ -292,12 +285,19 @@ document.addEventListener("DOMContentLoaded", function () {
             booking.status === "Accepted"
         ).length;
 
+        const selectedVehicle = CampusRideData.read("vehicles").find(vehicle =>
+            vehicle.id === ride.vehicleId &&
+            vehicle.driverId === currentUserId
+        );
+
         if (
+            !selectedVehicle ||
             !Number.isInteger(newSeats) ||
+            newSeats < 1 ||
             newSeats < acceptedBookings ||
-            newSeats < 1
+            newSeats > selectedVehicle.capacity
         ) {
-            alert("Total seats cannot be less than accepted bookings.");
+            alert("Seats must be within vehicle capacity and not less than accepted bookings.");
             return;
         }
 
@@ -321,7 +321,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     cancelButton.addEventListener("click", function () {
-
         if (!confirm("Are you sure you want to cancel this ride?")) {
             return;
         }
@@ -340,7 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (
                 booking.rideId === ride.id &&
                 (booking.status === "Pending" ||
-                 booking.status === "Accepted")
+                    booking.status === "Accepted")
             ) {
                 booking.status = "Cancelled";
             }
@@ -354,7 +353,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     completeButton.addEventListener("click", function () {
-
         if (ride.status !== "Open" || !departurePassed()) {
             alert("This ride cannot be completed yet.");
             return;
@@ -383,11 +381,9 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Ride completed successfully!");
         window.location.href = "my-rides.html";
     });
-
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-
     const currentUserId = sessionStorage.getItem("campusride_userId");
     const users = CampusRideData.read("users");
     const currentUser = users.find(user => user.id === currentUserId);
@@ -400,7 +396,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const editVehicleForm = document.getElementById("editVehicleForm");
 
     if (vehicleContainer || addVehicleForm || editVehicleForm) {
-
         if (!currentUser || currentUser.status !== "Active") {
             alert("Please log in with an active account.");
             window.location.href = "index.html";
@@ -409,7 +404,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (vehicleContainer) {
-
         const myVehicles = vehicles.filter(vehicle =>
             vehicle.driverId === currentUserId
         );
@@ -419,7 +413,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         myVehicles.forEach(vehicle => {
-
             const card = document.createElement("div");
             card.className = "ride-card";
 
@@ -452,9 +445,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (addVehicleForm) {
-
         addVehicleForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
 
             const description = document.getElementById("description").value.trim();
@@ -488,7 +479,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (editVehicleForm) {
-
         const vehicleId = new URLSearchParams(window.location.search).get("vehicleId");
 
         const vehicle = vehicles.find(item =>
@@ -511,7 +501,6 @@ document.addEventListener("DOMContentLoaded", function () {
         capacityInput.value = vehicle.capacity;
 
         editVehicleForm.addEventListener("submit", function (event) {
-
             event.preventDefault();
 
             const description = descriptionInput.value.trim();
@@ -552,5 +541,4 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.href = "manage-vehicles.html";
         });
     }
-
 });
