@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusRide - Submit Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CampusRide</div>
+
+        <div class="nav-links">
+            <a href="search-rides.html">Search Rides</a>
+            <a href="create-ride.html">Create Ride</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="my-rides.html">My Rides</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Submit Report</h1>
+
+        <form id="reportForm">
+
+            <label for="reason">Reason:</label>
+            <select id="reason" required>
+                <option value="">Select Reason</option>
+                <option value="Inappropriate Behavior">Inappropriate Behavior</option>
+                <option value="False Information">False Information</option>
+                <option value="Safety Concern">Safety Concern</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Description:</label>
+            <textarea id="description" rows="5" required></textarea>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+        <p id="reportMessage"></p>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="feedback.js"></script>
+
+</body>
+</html>

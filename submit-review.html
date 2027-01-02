@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusRide - Submit Review</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CampusRide</div>
+
+        <div class="nav-links">
+            <a href="search-rides.html">Search Rides</a>
+            <a href="create-ride.html">Create Ride</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="my-rides.html">My Rides</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Submit Review</h1>
+
+        <form id="reviewForm">
+
+            <label for="rating">Rating (1-5):</label>
+            <select id="rating" required>
+                <option value="">Select Rating</option>
+                <option value="1">1 - Poor</option>
+                <option value="2">2 - Fair</option>
+                <option value="3">3 - Good</option>
+                <option value="4">4 - Very Good</option>
+                <option value="5">5 - Excellent</option>
+            </select>
+
+            <label for="comment">Comment (Optional):</label>
+            <textarea id="comment" rows="4"></textarea>
+
+            <button type="submit">Submit Review</button>
+
+        </form>
+
+        <p id="reviewMessage"></p>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="feedback.js"></script>
+
+</body>
+</html>
