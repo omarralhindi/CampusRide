@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>CampusRide - My Bookings</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -22,42 +23,15 @@
 
     <main>
 
-        <h1>My Bookings</h1>
+    <h1>My Bookings</h1>
 
-        <div class="ride-card">
-            <div>
-                <h3>Ahmad Ali</h3>
-                <p>Khalda → University of Jordan</p>
-                <p>8:00 AM - Confirmed</p>
-            </div>
-
-            <div>
-                <p>1.50 JOD / seat</p>
-                <button type="button" class="cancel-btn">
-                    Cancel Booking
-                </button>
-            </div>
-        </div>
-
-        <div class="ride-card">
-            <div>
-                <h3>Sara Ahmad</h3>
-                <p>Tla' Al-Ali → University of Jordan</p>
-                <p>9:00 AM - Pending</p>
-            </div>
-
-            <div>
-                <p>1.00 JOD / seat</p>
-                <button type="button" class="cancel-btn">
-                    Cancel Booking
-                </button>
-            </div>
-        </div>
+    <div id="bookingsList"></div>
 
     </main>
 
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+   <script src="data.js"></script>
+<script src="script.js"></script>
+<script src="bookings.js"></script>
 
 </body>
 </html>
